@@ -23,7 +23,7 @@ public class Mutable implements Expression, Node {
     builder.append(id);
     if (index != null) {
       builder.append("[");
-      index.toCminus(builder, prefix);
+      index.toCminus(builder, "");
       builder.append("]");
     }
   }

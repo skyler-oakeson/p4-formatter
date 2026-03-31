@@ -4,6 +4,7 @@
  */
 package submit.ast;
 
+import org.antlr.v4.runtime.misc.Pair;
 import submit.SymbolInfo;
 import submit.SymbolTable;
 
@@ -16,29 +17,36 @@ import java.util.List;
  */
 public class FunctionDeclaration implements Declaration, Node {
 
+    private final VarType type;
     private final String id;
+    private final List<Pair<String, String>> params;
+    private final Statement stmt;
 
-    public FunctionDeclaration(String id, List<SymbolInfo> params) {
-        this.returnType = type;
+    public FunctionDeclaration(VarType type, String id, List<Pair<String, String>> params, Statement stmt) {
+        this.type = type;
+        this.stmt = stmt;
         this.id = id;
-        this.params = new ArrayList<>(params);
+        this.params = params;
     }
 
     public void toCminus(StringBuilder builder, final String prefix) {
+        builder.append("\n");
         builder.append(prefix);
-        builder.append(this.returnType).append("(");
-        builder.append(type).append(" ");
-        for (int i = 0; i < ids.size(); ++i) {
-            final String id = ids.get(i);
-            final int arraySize = arraySizes.get(i);
-            if (arraySize >= 0) {
-                builder.append(id).append("[").append(arraySize).append("]").append(", ");
-            } else {
-                builder.append(id).append(", ");
+        if (type == null) {
+            builder.append("void").append(" ");
+        } else {
+            builder.append(type).append(" ");
+        }
+        builder.append(id).append("(");
+        for (int i = 0; i < this.params.size(); i++) {
+            builder.append(this.params.get(i).a).append(" ").append(this.params.get(i).b);
+            if (i != this.params.size() - 1) {
+                builder.append(", ");
             }
         }
-        builder.delete(builder.length() - 2, builder.length());
-        builder.append(";\n");
+        builder.append(")").append("\n");
+        if (this.stmt != null) {
+            this.stmt.toCminus(builder, prefix);
+        }
     }
-
 }

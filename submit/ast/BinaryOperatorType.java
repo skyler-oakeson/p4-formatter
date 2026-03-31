@@ -12,7 +12,8 @@ public enum BinaryOperatorType {
 
   OR("||"), AND("&&"),
   LE("<="), LT("<"), GT(">"), GE(">="), EQ("=="), NE("!="),
-  PLUS("+"), MINUS("-"), TIMES("*"), DIVIDE("/"), MOD("%");
+  PLUS("+"), MINUS("-"), TIMES("*"), DIVIDE("/"), MOD("%"),
+  ME("-="), PE("+="), DE("/="), TE("*="), ASSIGN("="), INC("++"), DEC("--");
 
   private final String value;
 

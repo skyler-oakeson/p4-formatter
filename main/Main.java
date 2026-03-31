@@ -53,7 +53,7 @@ public class Main {
         parser.setBuildParseTree(true);
         CminusParser.ProgramContext programCtx = parser.program();
 
-        // TODO Implement building of the parse tree
+        // TODO Implement building of the parse trees
         LOGGER.info("");
         LOGGER.info("Building abstract syntax tree");
         LOGGER.info("");
@@ -62,14 +62,13 @@ public class Main {
 
         // TODO Output formatted code
         LOGGER.info("");
-        LOGGER.info("Formatted code:");
         LOGGER.info("");
-//        StringBuilder builder = new StringBuilder();
-//        try {
-//            ast.toCminus(builder, "");
-//        } finally {
-//            LOGGER.info(builder.toString());
-//        }
+        StringBuilder builder = new StringBuilder();
+        try {
+            ast.toCminus(builder, "");
+        } finally {
+            LOGGER.info(builder.toString());
+        }
     }
 
 }

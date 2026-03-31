@@ -8,11 +8,11 @@ package submit.ast;
  *
  * @author edwajohn
  */
-public class Return implements Statement {
+public class ReturnStatement implements Statement {
 
   private final Expression expr;
 
-  public Return(Expression expr) {
+  public ReturnStatement(Expression expr) {
     this.expr = expr;
   }
 
